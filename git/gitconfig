@@ -3,8 +3,9 @@
 	email = jeff@jeffalwilson.com
 	signingkey = ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOK/E1HbvgfksTylV5IOWvACFqn/NIj6FSVA74G0hkYc
 [core]
-	autocrlf = input
+	autocrlf = false
 	editor = git-vscode edit
+	eol = lf
 [alias]
 	addnw = !sh -c 'git diff -U0 -w --no-color --src-prefix=a/ --dst-prefix=b/ "$@" | git apply --cached --ignore-whitespace --unidiff-zero -'
 	br = branch
