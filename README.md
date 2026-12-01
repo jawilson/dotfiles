@@ -6,7 +6,7 @@ These are config files to set up a system the way I like it.
 
 ## Installation
 
-Machine setup is declared in `mise*.toml` and applied by `mise bootstrap`. The install scripts (`install.sh` / `install.ps1`) only install what mise cannot install for itself (Homebrew on macOS, mise), record the profile, and run `mise bootstrap`.
+Machine setup is declared in `mise*.toml` and applied by `mise bootstrap`. The install scripts (`install.sh` / `install.ps1`) install the prerequisites, record the profile, and run `mise bootstrap`. macOS uses Homebrew on Apple Silicon and MacPorts on Intel.
 
 ### New Mac
 
@@ -20,6 +20,10 @@ Machine setup is declared in `mise*.toml` and applied by `mise bootstrap`. The i
        ~/src/dotfiles/install.sh --profile work
 
    On macOS, bootstrap puts your home folder at the top of Finder Favorites and `~/src` at the bottom.
+
+   On Intel Macs, the personal profile uses MacPorts in `/opt/local`; install it with `~/src/dotfiles/install.sh --profile personal`. It requires mise 2026.11.11 or newer and may require administrator access and source builds. Install Apple's Command Line Tools first. Run the installer in a native shell rather than under Rosetta. Intel work-profile setup is not configured.
+
+   Some Intel apps use pinned vendor downloads rather than MacPorts; their versions and checksums are maintained in `tools/bootstrap/macos-intel-*.sh`. Docker and Karabiner still require their first-run setup and permissions.
 
 ### Debian/Ubuntu
 
@@ -39,7 +43,7 @@ Run these from the repository (mise reads the platform and profile files only fr
 
 - `mise bootstrap` reapplies everything.
 - `mise bootstrap status --missing` reports drift.
-- `mise bootstrap packages upgrade` replaces `brew upgrade` for casks that mise installed.
+- `mise bootstrap packages upgrade` upgrades configured packages; on Intel, update MacPorts itself separately with `sudo port selfupdate`.
 - `mise dot apply` after editing links.
 - zsh-autosuggestions, zsh-better-npm-completion and powerlevel10k are cloned by `[bootstrap.repos]` in `mise.toml`, pinned to a tag or commit. To upgrade one, change its `ref` and run `mise bootstrap repos apply`.
 - If one package fails on a new machine, `mise bootstrap --skip packages` attempts the rest; steps that need the missing package may still fail.

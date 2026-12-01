@@ -186,11 +186,15 @@ fi
 # MARK: Configure PATH
 #region
 
-# Use coreutils on MacOS (Apple Silicon Homebrew, then Intel)
-for coreutils_prefix in /opt/homebrew/opt/coreutils /usr/local/opt/coreutils; do
+# Use GNU coreutils from the installed macOS package manager.
+for coreutils_prefix in /opt/homebrew/opt/coreutils /opt/local /usr/local/opt/coreutils; do
     if [ -d "$coreutils_prefix/libexec/gnubin" ]; then
         export PATH="$coreutils_prefix/libexec/gnubin:$PATH"
-        export MANPATH="$coreutils_prefix/libexec/gnuman:$MANPATH"
+        if [ -d "$coreutils_prefix/libexec/gnubin/man" ]; then
+            export MANPATH="$coreutils_prefix/libexec/gnubin/man:$MANPATH"
+        else
+            export MANPATH="$coreutils_prefix/libexec/gnuman:$MANPATH"
+        fi
         break
     fi
 done

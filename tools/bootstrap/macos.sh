@@ -4,18 +4,56 @@
 # LaunchAgents in mise.macos.toml, not steps here.
 set -euo pipefail
 
-# mise cannot install these. It source-builds omp's formula (no bottle) and its shim lacks
-# `with_env`; it cannot uninstall the Packages cask's pkg without pkgutil ids; and the
-# Docker Desktop cask links into root-owned /usr/local/bin, which mise fails to fingerprint.
-# --adopt keeps a Docker.app that is already installed.
-if ! brew list --formula omp > /dev/null 2>&1; then
-    brew install can1357/tap/omp
-fi
-if ! brew list --cask packages > /dev/null 2>&1; then
-    brew install --cask packages
-fi
-if ! brew list --cask docker-desktop > /dev/null 2>&1; then
-    brew install --cask --adopt docker-desktop
+arch=$(uname -m)
+if [ "$arch" = x86_64 ]; then
+    export PATH="/opt/local/bin:/opt/local/sbin:$HOME/.local/bin:$PATH"
+    for tool in oh-my-pi defaultbrowser uv gh jq; do
+        if ! port installed "$tool" | grep -F '(active)' > /dev/null; then
+            sudo port install "$tool"
+        fi
+    done
+    bash "$(dirname "${BASH_SOURCE[0]}")/macos-intel-apps.sh"
+
+    # These applications have no MacPorts equivalents; use their publishers' installers.
+    if [ ! -d /Applications/Packages.app ] || [ ! -d /Applications/Docker.app ]; then
+        installer_dir=$(mktemp -d)
+        mount_dir="$installer_dir/mount"
+        mkdir "$mount_dir"
+        cleanup_installer() {
+            if mount | grep -F " on $mount_dir " > /dev/null; then
+                hdiutil detach "$mount_dir" || return
+            fi
+            rm -rf "$installer_dir"
+        }
+        trap cleanup_installer EXIT
+        if [ ! -d /Applications/Packages.app ]; then
+            curl -fL -o "$installer_dir/Packages.dmg" https://github.com/packagesdev/packages/releases/download/v1.2.11-GM/Packages.dmg
+            echo 'c7d599842562b18f8dfb6e9f76fc915dde7716a263c967aaf1fe11e17d283ded  '"$installer_dir/Packages.dmg" | shasum -a 256 -c -
+            hdiutil attach -nobrowse -mountpoint "$mount_dir" "$installer_dir/Packages.dmg"
+            sudo installer -pkg "$mount_dir/Install Packages.pkg" -target /
+            hdiutil detach "$mount_dir"
+        fi
+        if [ ! -d /Applications/Docker.app ]; then
+            curl -fL -o "$installer_dir/Docker.dmg" https://desktop.docker.com/mac/main/amd64/Docker.dmg
+            hdiutil attach -nobrowse -mountpoint "$mount_dir" "$installer_dir/Docker.dmg"
+            codesign --verify --deep --strict -R 'anchor apple generic and certificate leaf[subject.OU] = "9BNSXJN65R"' "$mount_dir/Docker.app"
+            sudo "$mount_dir/Docker.app/Contents/MacOS/install"
+            hdiutil detach "$mount_dir"
+        fi
+        cleanup_installer
+        trap - EXIT
+    fi
+else
+    # mise cannot install these casks or omp's source-built formula.
+    if ! brew list --formula omp > /dev/null 2>&1; then
+        brew install can1357/tap/omp
+    fi
+    if ! brew list --cask packages > /dev/null 2>&1; then
+        brew install --cask packages
+    fi
+    if ! brew list --cask docker-desktop > /dev/null 2>&1; then
+        brew install --cask --adopt docker-desktop
+    fi
 fi
 
 # Finder sidebar favorites: the home directory at the top and ~/src (created by

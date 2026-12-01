@@ -1,4 +1,5 @@
 # macOS setup; loaded on macOS through auto_env in .miserc.toml.
+min_version = "2026.11.11" # MacPorts package manager
 
 # Take over apps that are already installed (by hand or by MDM) instead of replacing them.
 [bootstrap.brew]
@@ -12,40 +13,67 @@ adopt = true
 # Also basic development tools for personal projects (jq, shellcheck, Docker, bun),
 # tools the dotfiles use (coreutils, dos2unix, terminal-notifier for omp), and
 # personal apps (terminals, keyboard, window and audio utilities).
-"brew:bun" = "latest"
-"brew:coreutils" = "latest"
-"brew:defaultbrowser" = "latest"
-"brew:dos2unix" = "latest"
-"brew:eza" = "latest"
-"brew:gh" = "latest"
-"brew:git" = "latest"
-"brew:git-lfs" = "latest"
-"brew:gnupg" = "latest"
-"brew:htop" = "latest"
-"brew:jq" = "latest"
-"brew:mas" = "latest"
-"brew:python@3.14" = "latest"
-"brew:ripgrep" = "latest"
-"brew:shellcheck" = "latest"
-"brew:terminal-notifier" = "latest"
-"brew:tree" = "latest"
-"brew:uv" = "latest"
-"brew-cask:dockdoor" = "latest"
-"brew-cask:finetune" = "latest"
-"brew-cask:font-meslo-lg-nerd-font" = "latest"
-"brew-cask:ghostty" = "latest"
-"brew-cask:google-chrome" = "latest"
-"brew-cask:hammerspoon" = "latest"
-"brew-cask:karabiner-elements" = "latest"
-"brew-cask:monitorcontrol" = "latest"
-"brew-cask:rectangle" = "latest"
-"brew-cask:ukelele" = "latest"
-"brew-cask:visual-studio-code" = "latest"
+"brew:bun" = { os = "macos/arm64" }
+"brew:coreutils" = { os = "macos/arm64" }
+"brew:defaultbrowser" = { os = "macos/arm64" }
+"brew:dos2unix" = { os = "macos/arm64" }
+"brew:eza" = { os = "macos/arm64" }
+"brew:gh" = { os = "macos/arm64" }
+"brew:git" = { os = "macos/arm64" }
+"brew:git-lfs" = { os = "macos/arm64" }
+"brew:gnupg" = { os = "macos/arm64" }
+"brew:htop" = { os = "macos/arm64" }
+"brew:jq" = { os = "macos/arm64" }
+"brew:mas" = { os = "macos/arm64" }
+"brew:python@3.14" = { os = "macos/arm64" }
+"brew:ripgrep" = { os = "macos/arm64" }
+"brew:shellcheck" = { os = "macos/arm64" }
+"brew:terminal-notifier" = { os = "macos/arm64" }
+"brew:tree" = { os = "macos/arm64" }
+"brew:uv" = { os = "macos/arm64" }
+"brew-cask:dockdoor" = { os = "macos/arm64" }
+"brew-cask:finetune" = { os = "macos/arm64" }
+"brew-cask:font-meslo-lg-nerd-font" = { os = "macos/arm64" }
+"brew-cask:ghostty" = { os = "macos/arm64" }
+"brew-cask:google-chrome" = { os = "macos/arm64" }
+"brew-cask:hammerspoon" = { os = "macos/arm64" }
+"brew-cask:karabiner-elements" = { os = "macos/arm64" }
+"brew-cask:monitorcontrol" = { os = "macos/arm64" }
+"brew-cask:rectangle" = { os = "macos/arm64" }
+"brew-cask:ukelele" = { os = "macos/arm64" }
+"brew-cask:visual-studio-code" = { os = "macos/arm64" }
+
+"macports:bun" = { os = "macos/x64" }
+"macports:coreutils" = { os = "macos/x64" }
+"macports:defaultbrowser" = { os = "macos/x64" }
+"macports:dos2unix" = { os = "macos/x64" }
+"macports:eza" = { os = "macos/x64" }
+"macports:gh" = { os = "macos/x64" }
+"macports:git" = { os = "macos/x64" }
+"macports:git-lfs" = { os = "macos/x64" }
+"macports:gnupg2" = { os = "macos/x64" }
+"macports:htop" = { os = "macos/x64" }
+"macports:jq" = { os = "macos/x64" }
+"macports:python314" = { os = "macos/x64" }
+"macports:ripgrep" = { os = "macos/x64" }
+"macports:shellcheck" = { os = "macos/x64" }
+"macports:terminal-notifier" = { os = "macos/x64" }
+"macports:tree" = { os = "macos/x64" }
+"macports:uv" = { os = "macos/x64" }
+
 "mas:1451685025" = "latest" # WireGuard; sign in to the App Store first
 
 # Adds Apple Silicon Homebrew to PATH for login shells (macOS path_helper), as on the original Mac.
 [bootstrap.files."/etc/paths.d/homebrew"]
+os = "macos/arm64"
 content = "/opt/homebrew/bin\n"
+owner = "root"
+group = "wheel"
+mode = "0644"
+
+[bootstrap.files."/etc/paths.d/macports"]
+os = "macos/x64"
+content = "/opt/local/bin\n/opt/local/sbin\n"
 owner = "root"
 group = "wheel"
 mode = "0644"
