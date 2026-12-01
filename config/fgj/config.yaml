@@ -1,0 +1,5 @@
+hosts:
+    git.thesektor.one:
+        hostname: git.thesektor.one
+        user: jawilson
+        git_protocol: ssh

@@ -1,3 +1,5 @@
 #!/usr/bin/env zsh
 
 # Personal profile zsh configuration
+
+[ -n "$FORGEJO_THESEKTOR_TOKEN" ] && export FGJ_TOKEN="$FORGEJO_THESEKTOR_TOKEN"
