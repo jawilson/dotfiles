@@ -1,3 +1,5 @@
+#!/usr/bin/env zsh
+
 # Work profile zsh configuration
 
 # 1Password SSH Agent (only when not using a forwarded SSH agent)
