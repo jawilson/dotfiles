@@ -11,6 +11,22 @@ dotfiles-update() {
         zsh "$DOTFILES_DIR/tools/dotfiles-update.zsh" "$@"
 }
 
+if (( ! $+commands[ssh-copy-id] )); then
+    # shortcut: supports one public key and destination only; use OpenSSH's tool for other options.
+    ssh-copy-id() {
+        local key="$HOME/.ssh/id_ed25519.pub"
+        if [[ $1 == -i && $# -ge 2 ]]; then
+            key=$2
+            shift 2
+        fi
+        if (( $# != 1 )) || [[ $1 == -* || ! -s $key ]]; then
+            print -u2 "Usage: ssh-copy-id [-i public_key_file] user@host (key must exist and be nonempty)"
+            return 1
+        fi
+        ssh "$1" 'umask 077; mkdir -p ~/.ssh && cat >> ~/.ssh/authorized_keys' < "$key"
+    }
+fi
+
 # ls
 alias ls='eza --group-directories-first --icons=auto --color=auto'
 # Long views
