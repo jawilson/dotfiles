@@ -4,6 +4,8 @@
 # LaunchAgents in mise.macos.toml, not steps here.
 set -euo pipefail
 
+bash "$(dirname "${BASH_SOURCE[0]}")/ssh-resident-keys.sh"
+
 # mise cannot install these. It source-builds omp's formula (no bottle) and its shim lacks
 # `with_env`; it cannot uninstall the Packages cask's pkg without pkgutil ids; and the
 # Docker Desktop cask links into root-owned /usr/local/bin, which mise fails to fingerprint.

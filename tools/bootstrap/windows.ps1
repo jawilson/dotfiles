@@ -54,6 +54,24 @@ if ($content -notcontains 'db_home: windows') {
 & (Join-Path $msys 'usr\bin\bash.exe') -lc 'pacman --noconfirm -S --needed zsh winpty tree gnupg curl'  # the shell runs in MSYS2
 if ($LASTEXITCODE -ne 0) { throw "MSYS2 package installation failed (exit $LASTEXITCODE); fix the pacman error above and rerun mise bootstrap." }
 
+$previousSshKeygen = $env:SSH_KEYGEN
+$previousPath = $env:Path
+$previousSshSudo = $env:SSH_SUDO
+$previousSshUserSid = $env:SSH_USER_SID
+try {
+  $env:SSH_KEYGEN = Join-Path $env:WINDIR 'System32\OpenSSH\ssh-keygen.exe'
+  $env:SSH_SUDO = Join-Path $env:WINDIR 'System32\sudo.exe'
+  $env:SSH_USER_SID = [System.Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+  $env:Path = "$(Join-Path $msys 'usr\bin');$env:Path"
+  & (Join-Path $msys 'usr\bin\bash.exe') (Join-Path $repo 'tools\bootstrap\ssh-resident-keys.sh')
+  if ($LASTEXITCODE -ne 0) { throw "Resident SSH key setup failed (exit $LASTEXITCODE)." }
+} finally {
+  $env:SSH_KEYGEN = $previousSshKeygen
+  $env:SSH_SUDO = $previousSshSudo
+  $env:SSH_USER_SID = $previousSshUserSid
+  $env:Path = $previousPath
+}
+
 # PowerShell profiles link to config\powershell\Microsoft.PowerShell_profile.ps1.
 $profileSource = Join-Path $repo 'config\powershell\Microsoft.PowerShell_profile.ps1'
 $linker = Join-Path $repo 'tools\install\link_powershell_profile.ps1'

@@ -3,6 +3,8 @@
 # Every step checks first, so `mise bootstrap` can run it again.
 set -euo pipefail
 
+bash "$(dirname "${BASH_SOURCE[0]}")/ssh-resident-keys.sh"
+
 as_root() {
     if [ "$(id -u)" -eq 0 ]; then "$@"; else sudo "$@"; fi
 }

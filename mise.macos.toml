@@ -221,3 +221,4 @@ run_at_load = true
 [tasks.bootstrap]
 description = "macOS setup that [bootstrap] sections cannot declare"
 run = "bash tools/bootstrap/macos.sh"
+interactive = true

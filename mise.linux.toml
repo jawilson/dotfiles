@@ -22,3 +22,4 @@
 [tasks.bootstrap]
 description = "Linux setup that [bootstrap] sections cannot declare"
 run = "bash tools/bootstrap/linux.sh"
+interactive = true

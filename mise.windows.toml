@@ -16,10 +16,12 @@ dotfiles.windows_symlinks = true
 "winget:astral-sh.uv" = "latest"
 "winget:eza-community.eza" = "latest"
 "winget:jqlang.jq" = "latest"
+"winget:dotPDN.PaintDotNet" = "latest"
 
 [tasks.bootstrap]
 description = "Windows setup that [bootstrap] sections cannot declare"
 run = 'powershell -NoProfile -ExecutionPolicy Bypass -File tools\bootstrap\windows.ps1'
+interactive = true
 
 # Native Windows mise.exe prints Windows paths, which break PATH in MSYS2 zsh; zshrc adds the
 # shims directory itself on Windows.

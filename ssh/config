@@ -1,5 +1,6 @@
 Host *
     AddKeysToAgent yes
+    Include config.resident-keys
 Include config.profile
 Host *
     User jawilson
