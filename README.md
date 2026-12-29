@@ -29,6 +29,8 @@ Clone the repo, then run `./install.sh --profile <profile>`.
 
 Clone the repo, then run `.\install.ps1 -Profile <profile>` in PowerShell (or `./install.sh --profile <profile>` in MSYS2/Git Bash).
 
+Windows bootstrap installs MSYS2 Git for Zsh; Windows OpenSSH is used for SSH and commit signing.
+
 ### Profiles
 
 `work` or `personal`. The choice is remembered in `.miserc.local.toml`.

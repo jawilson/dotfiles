@@ -17,6 +17,13 @@ source "$DOTFILES_DIR/tools/common.sh"
 
 typeset -gi IS_WINDOWS_NATIVE=0
 is_windows_native && IS_WINDOWS_NATIVE=1
+if (( IS_WINDOWS_NATIVE )); then
+    # Re-export PATH to remove case-variant duplicates inherited from Windows.
+    _windows_path=$PATH
+    unset PATH Path
+    export PATH=$_windows_path
+    unset _windows_path
+fi
 
 typeset -gi IS_WSL=0
 is_wsl && IS_WSL=1
@@ -271,7 +278,7 @@ fi
 # bun completions
 [[ -s "$HOME/.bun/_bun" ]] && source "$HOME/.bun/_bun"
 
-# Check for Python and set user scripts directory
+# Add Python's installation and user scripts directories
 PYTHON=$(get_python_path)
 if command -v $PYTHON &> /dev/null; then
     if [[ "$OSTYPE" == darwin* ]]; then
@@ -281,17 +288,17 @@ if command -v $PYTHON &> /dev/null; then
     else
         user_scheme="posix_user"
     fi
-    python_scripts=$($PYTHON -c "from sysconfig import get_path; print(get_path('scripts', '$user_scheme'), end='')" 2>/dev/null)
+    python_scripts=$($PYTHON -c "from sysconfig import get_path; print(get_path('scripts')); print(get_path('scripts', '$user_scheme'))" 2>/dev/null)
+    python_scripts=${python_scripts//$'\r'/}
     unset user_scheme
 
-    if (( IS_WINDOWS_NATIVE )) && [[ -n $python_scripts ]]; then
-        python_scripts=$(cygpath -u "$python_scripts")
-    fi
-
-    if [[ -d $python_scripts ]]; then
-        export PATH="$python_scripts:$PATH"
-    fi
-    unset python_scripts
+    for python_script_dir in "${(@f)python_scripts}"; do
+        if (( IS_WINDOWS_NATIVE )) && [[ -n $python_script_dir ]]; then
+            python_script_dir=$(cygpath -u "$python_script_dir")
+        fi
+        [[ -d $python_script_dir ]] && export PATH="$python_script_dir:$PATH"
+    done
+    unset python_scripts python_script_dir
 fi
 
 [[ -s $HOME/.localstack/localstack_setup.sh ]] && source $HOME/.localstack/localstack_setup.sh

@@ -51,7 +51,7 @@ if ($content -notcontains 'db_home: windows') {
   $content = @($content | Where-Object { $_ -notmatch '^db_home:' }) + 'db_home: windows'
   Set-Content -Path $nsswitch -Value $content
 }
-& (Join-Path $msys 'usr\bin\bash.exe') -lc 'pacman --noconfirm -S --needed zsh winpty tree gnupg curl'  # the shell runs in MSYS2
+& (Join-Path $msys 'usr\bin\bash.exe') -lc 'pacman --noconfirm -S --needed git zsh winpty tree gnupg curl'  # the shell runs in MSYS2
 if ($LASTEXITCODE -ne 0) { throw "MSYS2 package installation failed (exit $LASTEXITCODE); fix the pacman error above and rerun mise bootstrap." }
 
 $previousSshKeygen = $env:SSH_KEYGEN

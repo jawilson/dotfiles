@@ -72,7 +72,7 @@
 	path = .gitconfig-work.inc
 [includeIf "hasconfig:remote.*.url:https://github.com/Quartermaster-AI/**"]
 	path = .gitconfig-work.inc
-[includeIf "gitdir:C:/"]
+[includeIf "gitdir/i:[a-z]:/"]
 	path = .gitconfig-windows.inc
 [branch]
 	autoSetupMerge = simple

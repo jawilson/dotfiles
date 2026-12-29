@@ -1,6 +1,10 @@
 # Git Bash
 if (( IS_WINDOWS_NATIVE )); then
     export PATH="/c/Windows/System32/OpenSSH:$PATH"
+    export GIT_SSH=/c/Windows/System32/OpenSSH/ssh.exe
+    export "GIT_CONFIG_KEY_${GIT_CONFIG_COUNT:-0}=gpg.ssh.program"
+    export "GIT_CONFIG_VALUE_${GIT_CONFIG_COUNT:-0}=/c/Windows/System32/OpenSSH/ssh-keygen.exe"
+    export GIT_CONFIG_COUNT=$(( ${GIT_CONFIG_COUNT:-0} + 1 ))
     bindkey "\033[1~" beginning-of-line
     bindkey "\033[4~" end-of-line
 fi

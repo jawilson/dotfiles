@@ -6,8 +6,8 @@ dotfiles.windows_symlinks = true
 "~/.cmdrc.bat" = "cmdrc.bat"
 
 [bootstrap.packages]
-# Required on every OS. Git is already present to check out the repo; zsh, gnupg, tree
-# and curl come from MSYS2 and omp from its installer, both in tools/bootstrap/windows.ps1.
+# Git, zsh, gnupg, tree and curl come from MSYS2, and omp from its installer,
+# both in tools/bootstrap/windows.ps1.
 # htop has no Windows package.
 "winget:BurntSushi.ripgrep.MSVC" = "latest"
 "winget:GitHub.cli" = "latest"
